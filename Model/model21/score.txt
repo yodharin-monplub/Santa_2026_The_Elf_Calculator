@@ -1,0 +1,1 @@
+pilot_40_puzzles (local_cv): 0 saved (38 FEASIBLE_same, 2 UNKNOWN, 81.6s on 8 cores)

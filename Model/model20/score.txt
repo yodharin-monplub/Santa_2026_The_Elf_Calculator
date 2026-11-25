@@ -1,0 +1,5 @@
+puzzles_steps (local_cv): 128136 (model19: 128140, -4 steps)
+validator: (True, 'OK', 128136)
+ab_benchmark_32p: triwalk=2, triwalk_pp=2 (3 distinct merged wins), schedFail 33->27
+sweep_24m: 192 puzzles, +1 win (scored_0624 103->102)
+kaggle_lb: 128136 (ref: 58909479)
