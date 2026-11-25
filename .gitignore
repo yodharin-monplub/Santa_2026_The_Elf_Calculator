@@ -1,0 +1,14 @@
+Other/.env
+Other/vast_instance.txt
+Other/pydeps/
+Other/tools/
+Other/.venv/
+Other/solver*
+Other/public_ref/
+Other/best_warm.csv
+Data/
+**/__pycache__/
+*.exe
+*.pdb
+Other/bin/
+Other/lineage_bank.jsonl
