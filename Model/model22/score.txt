@@ -1,0 +1,8 @@
+Phase 5 Pilot Results (16 hard puzzles: 8 independent, 8 mixed):
+- synth22_v2 6-config fresh constructive portfolio (359.8s):
+  - Totals across 16 puzzles: konbu17=3464, model20=3264, synth22=3987 (+523 vs konbu17)
+  - independent (8): 241, 257, 264, 266, 288, 294, 298, 312 (5.73-5.95 bpi)
+  - mixed (8): 186, 191, 212, 215, 223, 229, 254, 257 (5.62-6.61 bpi)
+- 60s triwalk_v2 crossover seeded with model20 + synth22 A-blocks (120.6s):
+  - 0 wins vs model20 (saved=0; fresh chains +27..+59 above m20 did not inject shorter subgraphs)
+  - Reproducible local check command: /home/agy2/venv/bin/python Other/pilot_m22.py

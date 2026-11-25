@@ -1,0 +1,9 @@
+Phase 5 Colab L4 Pilot Results (session santa26-gpu-pilot, terminated cleanly; balance 199.94 compute units):
+- Experiment A (Single-target depth-5 / restricted depth-6 cone replacement, 8 independent puzzles, 32 targets):
+  - R1 ~44k-84k, R2 ~8.0M-23.8M built in 28-65ms; depth-5/6 solve in 40-627ms per target.
+  - Hits vs model20: 0 / 32 (proving single-target isolated cone replacement at depth <= 5 or top-24 depth-6 does not break 205-273 optimal DAGs).
+- Experiment B (GPU fresh constructive synthesis, 4 core independent puzzles):
+  - scored_0647: dt=0.3s, ok=True, len=520 (vs m20=205)
+  - scored_0446: dt=0.3s, ok=True, len=774 (vs m20=236)
+  - scored_0051: dt=0.5s, ok=True, len=715 (vs m20=273)
+  - scored_0020: dt=0.4s, ok=True, len=684 (vs m20=236)

@@ -1,0 +1,5 @@
+Verified Kaggle Public Leaderboard Score: 128,113
+Submission ref: 58910533 (SubmissionStatus.COMPLETE, publicScore=128113)
+Local validate_submission: ok=True, msg=OK, tot=128113
+Delta vs Model/model20 (128,136): -23 instructions across 22 improved puzzles (plus -3 ahead of ozertuu 128,116 and -4 ahead of b05204047elias 128,117).
+Lineage bank: Other/lineage_bank.jsonl (948/1,000 puzzles with >=2 distinct lineages within best_len + 10, avg 3.19, max 8).
