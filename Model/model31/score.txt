@@ -1,0 +1,9 @@
+Verified Kaggle Public LB: 127,918 (submission ref 58937809, SubmissionStatus.COMPLETE)
+Local validated total (`Other/validator.py`): 127,918 across 1,000/1,000 puzzles
+Improvement vs Model 30 (127,958): -40 instructions across 35 puzzles
+Lead over 127,995 public frontier: -77 instructions
+
+Breakdown of -40 improvements vs Model 30:
+- Kaggle 4 CPU shards (`krittanutsomtuas/s26-m20-shard-0..3`): 29 puzzles (-30 steps)
+- Colab 8-core Wave A (`triwalk_v3`, live partial harvest): 3 puzzles (-4 steps: scored_0522 -2, scored_0503 -1, scored_0753 -1)
+- Public frontier sync (`127,995` ozertuu/rosswade): 3 puzzles (-6 steps: scored_0657 -3, scored_0207 -2, scored_0658 -1)
