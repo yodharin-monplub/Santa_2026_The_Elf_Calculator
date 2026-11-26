@@ -1,0 +1,9 @@
+Verified Kaggle Public LB: 127,958 (submission ref 58936183, SubmissionStatus.COMPLETE)
+Local validated total (`Other/validator.py`): 127,958 across 1,000/1,000 puzzles
+Improvement vs Model 26 (127,994): -36 instructions across 28 puzzles
+Lead over 128,024 public frontier: -66 instructions
+
+Breakdown of -36 improvements vs Model 26:
+- Local 6-core triwalk_v2 sweep (`Other/local_m28_wins.jsonl`, 596 mult/mixed/shared puzzles): 14 wins (-15 steps)
+- Colab 8-core AMD EPYC triwalk_v3 Wave 1 (184 puzzles, 0.18 CU): scored_0826 189->187 (-2 steps)
+- Public frontier sync (`128,024` ozertuu/rosswade & `128,025` ishankarnick): 13 additional puzzles (-19 steps)
