@@ -1,0 +1,5 @@
+No submission (diagnostic GPU synthesis pilot; baseline remains Model/model26 LB = 127,994).
+
+Colab L4 Sanity Gate (`Model/model29/gpu_live48_v2.py`, 5.6s total, 0.00 CU net):
+- `scored_0647` (`independent`, `m26=205`): `273` fresh (`fallbacks=0`, `dce_saved=2`) -> `249` after 60s `triwalk_v2` polish (improved over Model 28's `274 -> 257` and Model 27's `433`).
+- `scored_0932` (`mixed`, `m26=202`): `316` fresh -> `294` after 60s polish (improved over Model 28's `318`).
