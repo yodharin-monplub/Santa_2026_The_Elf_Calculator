@@ -1,0 +1,8 @@
+No submission (diagnostic GPU synthesis pilot; baseline remains Model/model26 LB = 127,994).
+
+Colab T4 Pilot (`Model/model28/gpu_live48_synth.py`, 15/16 valid fresh 0-remat solutions):
+- `scored_0647` (`independent`, `m26=205`): `274` fresh (`1.337x`) -> `257` after 60s `triwalk_v2` polish (vs `433` in Model 27).
+- `scored_0001` (`independent`, `m26=218`): `309` fresh -> `283` polished.
+- `scored_0352` (`independent`, `m26=218`): `309` fresh -> `294` polished.
+- `scored_0334` (`mixed`, `m26=213`): `324` fresh -> `305` polished.
+- `0` strict wins over `model26` (Colab balance unchanged at `199.60` CU).
