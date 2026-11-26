@@ -1,0 +1,10 @@
+Verified Kaggle Public LB: 127,904 (submission ref 58939199, SubmissionStatus.COMPLETE, local validated 127,904)
+Local validated total (`Other/validator.py`): 127,904 across 1,000/1,000 puzzles
+Improvement vs Model 31 (127,918): -14 instructions across 14 puzzles
+Lead over 127,992 public frontier: -88 instructions
+
+Breakdown vs Model 31:
+- Colab Wave A (triwalk_v3, multiplicative): 10 net new wins (-10 steps)
+- Colab Wave B (triwalk_v3, mixed): scored_0747 (-1 step)
+- Local 6-core sweep (shared): scored_0852 (-1 step)
+- Public 127,992 / rudolph sync: scored_0605 (-1), scored_0743 (-1)
