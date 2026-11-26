@@ -1,0 +1,8 @@
+No submission (diagnostic pilots only; baseline remains Model/model26 LB = 127,994).
+
+GPU Pilot (`Model/model27/gpu_joint_synth.py`, Colab L4, `scored_0647`):
+- Best config: `c2_boot26_16_22` -> `dag_ops = 287`, `remat = +146`, `fresh_len = 433` (vs `m26 = 205`, ratio `2.11x`, valid = True), 0.8s elapsed across 4 configs.
+- `triwalk_pp --sched-only`: `sched-only-fail`; 20s `triwalk_pp`: `433 -> 433`.
+
+CPU Pilot (`Other/cone_lns.cpp` / `Other/pilot_cone_lns.py`, 64 `mixed` puzzles 140..165, 30s/puzzle):
+- 0 / 64 improvements over `model26` (240.6s wall on 8 local cores).
