@@ -1,0 +1,8 @@
+Phase 6 Pilot Results (against Model/model24 = 128,113):
+- Model 25A (subdag_opt 45s/puzzle across 64 hard puzzles: 16 independent, 16 mixed, 16 shared, 16 multiplicative; 188.5s wall on 8 cores):
+  - 0 wins across all 64 puzzles (~8.3M try2/try3 evaluations, schedFail=0).
+  - Independent=0/16, Mixed=0/16, Shared=0/16, Multiplicative=0/16.
+- Model 25B (Colab L4 GPU santa26-m25-gpu; session terminated cleanly, balance 199.60 cu):
+  - Experiment 1 (Full Depth-6 Exact Cone Search on 8 hardest priv>=7 targets): 0 / 8 hits (3.17s-7.21s/target, R2 ~13.0M-21.1M).
+  - Experiment 2 (Multi-Target Shared-Bridge R1/R2 Collision Search across 128 pairs on 16 puzzles): 0 / 128 hits (0.27s-0.50s/puzzle).
+- Conclusion: Strict zero-uphill local cone/bridge rewrites cannot break the 128,113 local basin; continuous multi-lineage annealing + fresh global multi-target joint constructive synthesis needed (Phase 7).

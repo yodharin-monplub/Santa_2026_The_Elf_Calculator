@@ -1,0 +1,6 @@
+Verified Kaggle Public Leaderboard Score: 127,994
+Submission ref: 58928078 (SubmissionStatus.COMPLETE, publicScore=127994)
+Local validate_submission: ok=True, msg=OK, total=127994
+Delta vs Model/model24 (128,113): -119 instructions across 96 improved puzzles.
+Delta vs best public frontier (128,032): -38 instructions (33 puzzles strictly below every 128,032 public notebook, solely from our 4 Kaggle CPU shards).
+Lineage bank: Other/lineage_bank.jsonl (954/1,000 puzzles with >=2 distinct lineages within best_len + 10, avg 3.46, max 8).
