@@ -1,0 +1,33 @@
+Model 33 — Santa 2026 - The Elf Calculator
+============================================
+Local Verified Total Instructions : 127,416 (validate_submission: ok=True, msg=OK)
+Kaggle Submission Reference       : 58980975 (SubmissionStatus.COMPLETE)
+Kaggle Verified Public LB Score   : 127,416
+
+Comparison vs Previous Best & Public Frontier:
+- vs Model 32 (127,904)           : -488 instructions across 283 puzzles
+- vs public_p16 merged (127,442)  : -26 instructions (strictly beat on 22 puzzles, tied on 978)
+
+Attribution vs Model 32 (283 improved puzzles, -488 ops):
+- public_p16          : 259 puzzles, -461 ops
+- colab_wave_c        :  10 puzzles,  -13 ops
+- kaggle_m31_shards   :   8 puzzles,   -8 ops
+- local_6core         :   5 puzzles,   -5 ops
+- colab_wave_d        :   1 puzzle,    -1 op
+
+Puzzles Strictly Beating public_p16 (127,442) [22 puzzles, -26 ops]:
+- scored_0624 (mixed): 103 -> 101 (-2) [m32]
+- scored_0889 (mult) : 101 ->  99 (-2) [m32]
+- scored_0924 (mult) : 104 -> 102 (-2) [local_m31_wins]
+- scored_0973 (mult) :  99 ->  97 (-2) [colab_m32_c]
+- 18 x (-1): scored_0193, scored_0245, scored_0247, scored_0270, scored_0291,
+             scored_0476, scored_0503, scored_0541, scored_0679, scored_0710,
+             scored_0747, scored_0772, scored_0835, scored_0843, scored_0852,
+             scored_0891, scored_0948, scored_0967
+
+Per-Family Breakdown (m32 -> pub_p16 -> m33):
+- independent    (n=215): m32=43984 | pub=43873 (-111) | m33=43873 (-111 vs m32,  +0 vs pub)
+- mixed          (n=229): m32=35654 | pub=35558 ( -96) | m33=35553 (-101 vs m32,  -5 vs pub)
+- multiplicative (n=239): m32=23126 | pub=22897 (-229) | m33=22880 (-246 vs m32, -17 vs pub)
+- shared         (n=167): m32=20526 | pub=20505 ( -21) | m33=20502 ( -24 vs m32,  -3 vs pub)
+- small          (n=150): m32= 4614 | pub= 4609 (  -5) | m33= 4608 (  -6 vs m32,  -1 vs pub)
