@@ -1,0 +1,42 @@
+Model 34 — Santa 2026 - The Elf Calculator
+============================================
+Local Verified Total Instructions : 127,394 (validate_submission: ok=True, msg=OK)
+Kaggle Submission Reference       : 58984965 (SubmissionStatus.COMPLETE)
+Kaggle Verified Public LB Score   : 127,394
+
+Comparison vs Previous Best & Public Frontier:
+- vs Model 33 (127,416)           : -22 instructions across 20 puzzles
+- vs public_p17 merged (127,420)  : -26 instructions (strictly beat on 22 puzzles, tied on 978)
+
+Attribution vs Model 33 (20 improved puzzles, -22 ops):
+- public_p17          :  17 puzzles, -19 ops
+- local_6core_m34     :   3 puzzles,  -3 ops (note local also found scored_0601 113->112 before eldlabl0 111)
+
+All Improvements vs Model 33 (20 puzzles, -22 ops):
+- scored_0601 (multiplicative): 113 -> 111 (-2) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0878 (mixed         ): 145 -> 143 (-2) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0138 (multiplicative):  88 ->  87 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0162 (shared        ): 132 -> 131 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0188 (multiplicative):  89 ->  88 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0268 (shared        ): 188 -> 187 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0270 (multiplicative): 110 -> 109 (-1) [Other/local_m34_wins.jsonl]
+- scored_0296 (small         ):  38 ->  37 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0379 (multiplicative): 109 -> 108 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0391 (mixed         ): 188 -> 187 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0404 (multiplicative):  95 ->  94 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0424 (mixed         ): 198 -> 197 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0533 (multiplicative): 107 -> 106 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0675 (shared        ): 113 -> 112 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0758 (multiplicative): 102 -> 101 (-1) [Other/local_m34_wins.jsonl]
+- scored_0760 (multiplicative):  99 ->  98 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0838 (mixed         ): 135 -> 134 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0895 (multiplicative): 114 -> 113 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+- scored_0907 (multiplicative): 109 -> 108 (-1) [Other/local_m34_wins.jsonl]
+- scored_0988 (shared        ): 111 -> 110 (-1) [Data/external/kernels_p17/eldlabl0__elf-calculato-structural-analysis/submission.csv]
+
+Per-Family Breakdown (m33 -> pub_p17 -> m34):
+- independent    (n=215): m33=43873 | pub=43873 ( +0) | m34=43873 ( +0 vs m33,  +0 vs pub)
+- mixed          (n=229): m33=35553 | pub=35552 ( -1) | m34=35548 ( -5 vs m33,  -4 vs pub)
+- multiplicative (n=239): m33=22880 | pub=22886 ( +6) | m34=22868 (-12 vs m33, -18 vs pub)
+- shared         (n=167): m33=20502 | pub=20501 ( -1) | m34=20498 ( -4 vs m33,  -3 vs pub)
+- small          (n=150): m33= 4608 | pub= 4608 ( +0) | m34= 4607 ( -1 vs m33,  -1 vs pub)
