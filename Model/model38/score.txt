@@ -1,0 +1,15 @@
+Local exact replay (Other/validator.py): 1000/1000 valid, 0 errors, total = 127,281
+Max ops: 273 (<= 4096), Max JSON bytes: 3,940 (<= 131,072)
+Delta vs Model 37 (127,287): -6 (5 puzzles improved, 0 regressed)
+(Deterministic metric: CV/OOF = exact local total)
+
+Per-family CV/OOF breakdown:
+- independent:    43,862 (+0, n=215, 6.8003 ops/tgt)
+- mixed:          35,513 (-2, n=229, 5.1715 ops/tgt)
+- multiplicative: 22,810 (-3, n=239, 3.1831 ops/tgt)
+- shared:         20,494 (-1, n=167, 4.0703 ops/tgt)
+- small:           4,602 (+0, n=150, 3.3251 ops/tgt)
+
+Kaggle Public LB: 127,281 (ref 59017867, SubmissionStatus.COMPLETE, exact match with local CV/OOF)
+Delta vs previous verified LB (Model 37, ref 59005668): -6 (127,287 -> 127,281)
+Lead vs 127,321 public frontier: -40 ops
