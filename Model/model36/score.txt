@@ -1,0 +1,8 @@
+Public LB: 127301 (ref 59001918, Model 36)
+Local Validated Total: 127301 (ok=True, msg=OK)
+Delta vs Model 35 (127315): -14 instructions across 12 puzzles
+Attribution:
+  colab_wave_g (triwalk_v6): 6 puzzles, -8 ops (scored_0549 -2, scored_0717 -2, scored_0710 -1, scored_0713 -1, scored_0846 -1, scored_0907 -1)
+  public_p20 (127,328 sync): 4 puzzles, -4 ops (scored_0031 -1, scored_0230 -1, scored_0463 -1, scored_0509 -1)
+  local_m35 (lns_p34): 1 puzzle, -1 op (scored_0456 -1)
+  colab_wave_h (triwalk_v6): 1 puzzle, -1 op (scored_0936 -1)
