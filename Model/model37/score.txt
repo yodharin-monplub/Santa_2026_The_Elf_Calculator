@@ -1,0 +1,6 @@
+Local Validated Total: 127287 (ok=True, msg=OK)
+Delta vs Model 36 (127301): -14 instructions across 14 puzzles
+Attribution:
+  public_p21 (127,321 sync): 9 puzzles, -9 ops (scored_0144, 0321, 0375, 0456, 0510, 0562, 0568, 0570, 0739)
+  colab_wave_j (triwalk_v6): 3 puzzles, -3 ops (scored_0205, 0488, 0833)
+  colab_wave_i (triwalk_v6): 2 puzzles, -2 ops (scored_0329, 0936)
