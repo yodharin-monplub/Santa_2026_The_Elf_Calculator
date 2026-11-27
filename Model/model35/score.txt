@@ -1,0 +1,23 @@
+Model 35 — Santa 2026 - The Elf Calculator
+============================================
+Local Verified Total Instructions : 127,315 (validate_submission: ok=True, msg=OK)
+Kaggle Submission Reference       : 58997973 (SubmissionStatus.COMPLETE)
+Kaggle Verified Public LB Score   : 127,315
+
+Comparison vs Previous Best & Public Frontier:
+- vs Model 34 (127,394)           : -79 instructions across 57 puzzles
+- vs public_p18 merged (127,333)  : -18 instructions (strictly beat on 15 puzzles, tied on 985)
+
+Attribution vs Model 34 (57 improved puzzles, -79 ops):
+- public_p18          :  50 puzzles, -71 ops
+- kaggle_m34_b        :   3 puzzles,  -4 ops
+- kaggle_m34_a        :   2 puzzles,  -2 ops
+- kaggle_m34_d        :   1 puzzle,   -1 op
+- kaggle_m34_c        :   1 puzzle,   -1 op
+
+Per-Family Breakdown (m34 -> pub_p18 -> m35):
+- independent    (n=215): m34=43873 | pub=43865 ( -8) | m35=43865 ( -8 vs m34,  +0 vs pub)
+- mixed          (n=229): m34=35548 | pub=35528 (-20) | m35=35524 (-24 vs m34,  -4 vs pub)
+- multiplicative (n=239): m34=22868 | pub=22841 (-27) | m35=22829 (-39 vs m34, -12 vs pub)
+- shared         (n=167): m34=20498 | pub=20496 ( -2) | m35=20495 ( -3 vs m34,  -1 vs pub)
+- small          (n=150): m34= 4607 | pub= 4603 ( -4) | m35= 4602 ( -5 vs m34,  -1 vs pub)
