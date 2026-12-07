@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 from pathlib import Path
@@ -55,6 +56,7 @@ import os
 import random
 import shutil
 import subprocess
+import tarfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -77,10 +79,12 @@ SRC.mkdir(parents=True, exist_ok=True)
 
 
 def find_file(name):
-    hits = sorted(Path("/kaggle/input").rglob(name))
-    if not hits:
-        raise FileNotFoundError(name)
-    return hits[0]
+    for root in (Path("/tmp/m49_cpu_bundle"), Path("/kaggle/input")):
+        if root.exists():
+            hits = sorted(root.rglob(name))
+            if hits:
+                return hits[0]
+    raise FileNotFoundError(name)
 
 
 def validate_program(starts, targets, limit, regs_cnt, prog):
@@ -122,6 +126,12 @@ def validate_program(starts, targets, limit, regs_cnt, prog):
 
 
 def compile_sources():
+    tgz_hits = sorted(Path("/kaggle/input").rglob("bundle.tar.gz"))
+    if tgz_hits:
+        b_ext = Path("/tmp/m49_cpu_bundle")
+        b_ext.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(tgz_hits[0], "r:gz") as tf:
+            tf.extractall(b_ext)
     wj_dir = SRC / "wj"
     wj_dir.mkdir(exist_ok=True)
     for fn in (
@@ -604,6 +614,15 @@ def main():
             if fn.suffix in (".cpp", ".inc"):
                 shutil.copyfile(fn, btp / fn.name)
 
+        up_dir = btp / "_upload"
+        up_dir.mkdir()
+        tgz = up_dir / "bundle.tar.gz"
+        with tarfile.open(tgz, "w:gz") as tf:
+            for fp in sorted(btp.iterdir()):
+                if fp.is_file():
+                    tf.add(fp, arcname=fp.name)
+        print(f"Packed single CPU bundle.tar.gz ({tgz.stat().st_size/1e6:.2f} MB)", flush=True)
+
         for acct in ACCOUNTS:
             user = acct["user"]
             grp = acct["group"]
@@ -611,7 +630,7 @@ def main():
             env["KAGGLE_API_TOKEN"] = keys[acct["env_key"]]
             print(f"\n=== Deploying CPU Fleet Group {grp} ({user}): {acct['desc']} ===", flush=True)
 
-            (btp / "dataset-metadata.json").write_text(
+            (up_dir / "dataset-metadata.json").write_text(
                 json.dumps({
                     "title": f"Santa 2026 M49 CPU Bundle ({user})"[:50],
                     "id": f"{user}/{DS_SLUG}",
@@ -621,9 +640,9 @@ def main():
             )
             chk = krun([KBIN, "datasets", "files", f"{user}/{DS_SLUG}"], env, timeout=60)
             if chk.returncode == 0:
-                rd = krun([KBIN, "datasets", "version", "-p", str(btp), "-m", f"m50 cpu bundle ({grp})", "--dir-mode", "zip"], env, timeout=180)
+                rd = krun([KBIN, "datasets", "version", "-p", str(up_dir), "-m", f"m50 cpu bundle ({grp})", "--dir-mode", "zip"], env, timeout=240)
             else:
-                rd = krun([KBIN, "datasets", "create", "-p", str(btp), "--dir-mode", "zip"], env, timeout=180)
+                rd = krun([KBIN, "datasets", "create", "-p", str(up_dir), "--dir-mode", "zip"], env, timeout=240)
             print(f"  dataset rc={rd.returncode}: {(rd.stdout or rd.stderr).strip()[:180]}", flush=True)
             if rd.returncode != 0:
                 continue

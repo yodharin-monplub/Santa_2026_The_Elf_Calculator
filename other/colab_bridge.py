@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 from pathlib import Path
@@ -164,24 +165,34 @@ def push_queue():
 
         manifest = {"version": int(time.time()), "best_total": best_tot, "puzzles": ordered}
         (btp / "colab_manifest.json").write_text(json.dumps(manifest, separators=(",", ":")), encoding="utf-8")
-        (btp / "dataset-metadata.json").write_text(
-            json.dumps({
-                "title": "S26 Colab Queue",
-                "id": f"{USER}/{QUEUE_SLUG}",
-                "licenses": [{"name": "CC0-1.0"}],
-                "isPrivate": True,
-            }, indent=2),
-            encoding="utf-8",
-        )
-        print(f"Prepared bundle ({n_lin} lineages). Uploading to {USER}/{QUEUE_SLUG}...", flush=True)
-        chk = krun([KBIN, "datasets", "files", f"{USER}/{QUEUE_SLUG}"], env, timeout=60)
-        if chk.returncode == 0:
-            rd = krun([KBIN, "datasets", "version", "-p", str(btp), "-m", f"queue tot={best_tot}", "--dir-mode", "zip"], env, timeout=300)
-        else:
-            rd = krun([KBIN, "datasets", "create", "-p", str(btp), "--dir-mode", "zip"], env, timeout=300)
-        print(f"Upload rc={rd.returncode}: {(rd.stdout or rd.stderr).strip()[:300]}", flush=True)
-        if rd.returncode != 0:
-            sys.exit(rd.returncode)
+
+        up_dir = Path(tempfile.mkdtemp(prefix="s26_colab_up_"))
+        try:
+            tgz = up_dir / "bundle.tar.gz"
+            with tarfile.open(tgz, "w:gz") as tf:
+                for fp in sorted(btp.iterdir()):
+                    if fp.is_file():
+                        tf.add(fp, arcname=fp.name)
+            (up_dir / "dataset-metadata.json").write_text(
+                json.dumps({
+                    "title": "S26 Colab Queue",
+                    "id": f"{USER}/{QUEUE_SLUG}",
+                    "licenses": [{"name": "CC0-1.0"}],
+                    "isPrivate": True,
+                }, indent=2),
+                encoding="utf-8",
+            )
+            print(f"Prepared bundle ({n_lin} lineages, {tgz.stat().st_size/1e6:.2f} MB single tar.gz). Uploading to {USER}/{QUEUE_SLUG}...", flush=True)
+            chk = krun([KBIN, "datasets", "files", f"{USER}/{QUEUE_SLUG}"], env, timeout=60)
+            if chk.returncode == 0:
+                rd = krun([KBIN, "datasets", "version", "-p", str(up_dir), "-m", f"queue tot={best_tot}", "--dir-mode", "zip"], env, timeout=300)
+            else:
+                rd = krun([KBIN, "datasets", "create", "-p", str(up_dir), "--dir-mode", "zip"], env, timeout=300)
+            print(f"Upload rc={rd.returncode}: {(rd.stdout or rd.stderr).strip()[:300]}", flush=True)
+            if rd.returncode != 0:
+                sys.exit(rd.returncode)
+        finally:
+            shutil.rmtree(up_dir, ignore_errors=True)
 
 
 def pull_results():
