@@ -1,3 +1,4 @@
+import argparse
 import collections
 import json
 import os
@@ -47,11 +48,18 @@ BUILD.mkdir(parents=True, exist_ok=True)
 
 
 def extract_bundle():
-    for tgz in sorted(Path("/kaggle/input").rglob("bundle.tar.gz")):
-        with tarfile.open(tgz, "r:gz") as tf:
+    tgzs = sorted(Path("/kaggle/input").rglob("bundle.tar.gz"))
+    if tgzs:
+        with tarfile.open(tgzs[0], "r:gz") as tf:
             tf.extractall(BUILD)
         return
-    raise FileNotFoundError("bundle.tar.gz")
+    copied = 0
+    for p in sorted(Path("/kaggle/input").rglob("*")):
+        if p.is_file():
+            shutil.copyfile(p, BUILD / p.name)
+            copied += 1
+    if copied == 0:
+        raise FileNotFoundError("No input files in /kaggle/input")
 
 
 def validate_program(starts, targets, limit, regs_cnt, prog):
@@ -213,6 +221,7 @@ if __name__ == "__main__":
 YASH_RUNNER_TMPL = r'''import collections
 import json
 import os
+import shutil
 import sys
 import tarfile
 import time
@@ -226,11 +235,18 @@ BUILD.mkdir(parents=True, exist_ok=True)
 
 
 def extract_bundle():
-    for tgz in sorted(Path("/kaggle/input").rglob("bundle.tar.gz")):
-        with tarfile.open(tgz, "r:gz") as tf:
+    tgzs = sorted(Path("/kaggle/input").rglob("bundle.tar.gz"))
+    if tgzs:
+        with tarfile.open(tgzs[0], "r:gz") as tf:
             tf.extractall(BUILD)
         return
-    raise FileNotFoundError("bundle.tar.gz")
+    copied = 0
+    for p in sorted(Path("/kaggle/input").rglob("*")):
+        if p.is_file():
+            shutil.copyfile(p, BUILD / p.name)
+            copied += 1
+    if copied == 0:
+        raise FileNotFoundError("No input files in /kaggle/input")
 
 
 def main():
@@ -478,37 +494,42 @@ def build_bundle(tmp_dir: Path):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--skip-upload", action="store_true")
+    args = ap.parse_args()
     keys = load_env(".env")
     with tempfile.TemporaryDirectory(prefix="s26_m50_cpu_w3_") as tmp:
         tp = Path(tmp)
-        tgz_path = build_bundle(tp)
+        tgz_path = None if args.skip_upload else build_bundle(tp)
         pushed = []
 
         for acc in DEPLOY_PLAN:
             env = os.environ.copy()
             env["KAGGLE_API_TOKEN"] = keys[acc["env_key"]]
             user = acc["user"]
-            ds_dir = tp / f"ds_{user}"
-            ds_dir.mkdir()
-            shutil.copyfile(tgz_path, ds_dir / "bundle.tar.gz")
-            (ds_dir / "dataset-metadata.json").write_text(
-                json.dumps({
-                    "title": f"S26 M50 CPU W3 ({user})"[:50],
-                    "id": f"{user}/{DS_SLUG}",
-                    "licenses": [{"name": "CC0-1.0"}],
-                    "isPrivate": True,
-                }, indent=2)
-            )
-            chk = krun([KBIN, "datasets", "files", f"{user}/{DS_SLUG}"], env, timeout=60)
-            if chk.returncode == 0:
-                rd = krun([KBIN, "datasets", "version", "-p", str(ds_dir), "-m", "m50 cpu w3", "--dir-mode", "zip"], env, timeout=180)
+            if not args.skip_upload:
+                ds_dir = tp / f"ds_{user}"
+                ds_dir.mkdir()
+                shutil.copyfile(tgz_path, ds_dir / "bundle.tar.gz")
+                (ds_dir / "dataset-metadata.json").write_text(
+                    json.dumps({
+                        "title": f"S26 M50 CPU W3 ({user})"[:50],
+                        "id": f"{user}/{DS_SLUG}",
+                        "licenses": [{"name": "CC0-1.0"}],
+                        "isPrivate": True,
+                    }, indent=2)
+                )
+                chk = krun([KBIN, "datasets", "files", f"{user}/{DS_SLUG}"], env, timeout=60)
+                if chk.returncode == 0:
+                    rd = krun([KBIN, "datasets", "version", "-p", str(ds_dir), "-m", "m50 cpu w3", "--dir-mode", "zip"], env, timeout=180)
+                else:
+                    rd = krun([KBIN, "datasets", "create", "-p", str(ds_dir), "--dir-mode", "zip"], env, timeout=180)
+                print(f"[{user}] dataset rc={rd.returncode}: {(rd.stdout or rd.stderr).strip()[:160]}", flush=True)
+                if rd.returncode != 0:
+                    continue
+                time.sleep(20)
             else:
-                rd = krun([KBIN, "datasets", "create", "-p", str(ds_dir), "--dir-mode", "zip"], env, timeout=180)
-            print(f"[{user}] dataset rc={rd.returncode}: {(rd.stdout or rd.stderr).strip()[:160]}", flush=True)
-            if rd.returncode != 0:
-                continue
-
-            time.sleep(10)
+                print(f"[{user}] Skipping dataset upload; using existing {user}/{DS_SLUG}", flush=True)
             for sid in acc["shards"]:
                 kslug = f"s26-m50-{acc['mode']}-s{sid}"
                 ktitle = f"S26 M50 {acc['mode'].upper()} S{sid}"
@@ -538,7 +559,7 @@ def main():
                 pushed.append((acc["env_key"], f"{user}/{kslug}"))
                 time.sleep(2)
 
-        time.sleep(15)
+        time.sleep(45)
         print("\n=== WAVE 3 CPU KERNEL STATUSES (48 cloud vCPUs) ===", flush=True)
         for env_key, slug in pushed:
             env = os.environ.copy()
