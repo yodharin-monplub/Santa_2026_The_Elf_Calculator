@@ -507,13 +507,21 @@ if __name__ == "__main__":
 '''
 
 
-def krun(args, env, timeout=120):
-    for att in range(2):
+def krun(args, env, timeout=180):
+    for att in range(4):
         try:
-            return subprocess.run(args, env=env, capture_output=True, text=True, timeout=timeout)
+            cp = subprocess.run(args, env=env, capture_output=True, text=True, timeout=timeout)
+            if cp.returncode == 0:
+                return cp
+            msg = (cp.stdout or "") + (cp.stderr or "")
+            if att < 3 and any(s in msg for s in ("ConnectTimeout", "timed out", "ReadTimeout", "502", "503")):
+                time.sleep(8)
+                continue
+            return cp
         except subprocess.TimeoutExpired:
-            if att == 1:
+            if att == 3:
                 return subprocess.CompletedProcess(args, 1, "", "TimeoutExpired")
+            time.sleep(5)
 
 
 def build_best_and_seeds(tmp_dir: Path):
