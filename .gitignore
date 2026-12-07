@@ -15,8 +15,8 @@ other/tools/
 Other/tools/
 other/.venv/
 Other/.venv/
-other/solver*
-Other/solver*
+other/solver[0-9]*
+Other/solver[0-9]*
 other/best_*.csv
 Other/best_*.csv
 other/lineage_bank*.jsonl

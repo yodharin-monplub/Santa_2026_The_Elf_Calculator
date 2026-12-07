@@ -1,0 +1,1682 @@
+[
+  {
+    "pid": "scored_0293",
+    "fam": "shared",
+    "ops": 175,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0497",
+    "fam": "shared",
+    "ops": 162,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0120",
+    "fam": "shared",
+    "ops": 175,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0795",
+    "fam": "mixed",
+    "ops": 171,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0876",
+    "fam": "mixed",
+    "ops": 185,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0160",
+    "fam": "shared",
+    "ops": 172,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0198",
+    "fam": "mixed",
+    "ops": 190,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0117",
+    "fam": "mixed",
+    "ops": 183,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0714",
+    "fam": "shared",
+    "ops": 135,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0193",
+    "fam": "multiplicative",
+    "ops": 113,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0088",
+    "fam": "mixed",
+    "ops": 189,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0476",
+    "fam": "shared",
+    "ops": 190,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0692",
+    "fam": "mixed",
+    "ops": 185,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0528",
+    "fam": "mixed",
+    "ops": 122,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0517",
+    "fam": "shared",
+    "ops": 128,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0157",
+    "fam": "mixed",
+    "ops": 148,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0917",
+    "fam": "mixed",
+    "ops": 195,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0037",
+    "fam": "mixed",
+    "ops": 187,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0740",
+    "fam": "multiplicative",
+    "ops": 117,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0764",
+    "fam": "mixed",
+    "ops": 183,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0621",
+    "fam": "mixed",
+    "ops": 160,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0274",
+    "fam": "shared",
+    "ops": 129,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0288",
+    "fam": "mixed",
+    "ops": 117,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0864",
+    "fam": "shared",
+    "ops": 167,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0179",
+    "fam": "mixed",
+    "ops": 193,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0291",
+    "fam": "mixed",
+    "ops": 155,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0702",
+    "fam": "independent",
+    "ops": 198,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0757",
+    "fam": "multiplicative",
+    "ops": 119,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0964",
+    "fam": "mixed",
+    "ops": 184,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0923",
+    "fam": "shared",
+    "ops": 135,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0518",
+    "fam": "mixed",
+    "ops": 176,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0856",
+    "fam": "independent",
+    "ops": 204,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0162",
+    "fam": "shared",
+    "ops": 131,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0653",
+    "fam": "shared",
+    "ops": 128,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0438",
+    "fam": "mixed",
+    "ops": 174,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0896",
+    "fam": "shared",
+    "ops": 127,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0693",
+    "fam": "shared",
+    "ops": 117,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0405",
+    "fam": "independent",
+    "ops": 259,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0235",
+    "fam": "mixed",
+    "ops": 184,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0608",
+    "fam": "mixed",
+    "ops": 140,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0397",
+    "fam": "mixed",
+    "ops": 172,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0731",
+    "fam": "shared",
+    "ops": 119,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0628",
+    "fam": "independent",
+    "ops": 196,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0508",
+    "fam": "mixed",
+    "ops": 182,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0034",
+    "fam": "independent",
+    "ops": 163,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0302",
+    "fam": "shared",
+    "ops": 115,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0486",
+    "fam": "multiplicative",
+    "ops": 95,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0118",
+    "fam": "multiplicative",
+    "ops": 95,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0154",
+    "fam": "mixed",
+    "ops": 148,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0079",
+    "fam": "mixed",
+    "ops": 128,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0062",
+    "fam": "mixed",
+    "ops": 139,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0935",
+    "fam": "mixed",
+    "ops": 156,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0848",
+    "fam": "independent",
+    "ops": 236,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0784",
+    "fam": "independent",
+    "ops": 208,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0145",
+    "fam": "independent",
+    "ops": 208,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0454",
+    "fam": "independent",
+    "ops": 195,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0398",
+    "fam": "independent",
+    "ops": 195,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0647",
+    "fam": "independent",
+    "ops": 195,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0166",
+    "fam": "independent",
+    "ops": 195,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0115",
+    "fam": "independent",
+    "ops": 195,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0906",
+    "fam": "independent",
+    "ops": 195,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0468",
+    "fam": "mixed",
+    "ops": 143,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0852",
+    "fam": "shared",
+    "ops": 115,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0435",
+    "fam": "shared",
+    "ops": 115,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0844",
+    "fam": "independent",
+    "ops": 242,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0819",
+    "fam": "mixed",
+    "ops": 196,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0012",
+    "fam": "mixed",
+    "ops": 169,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0437",
+    "fam": "shared",
+    "ops": 121,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0594",
+    "fam": "mixed",
+    "ops": 202,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0054",
+    "fam": "mixed",
+    "ops": 173,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0834",
+    "fam": "independent",
+    "ops": 201,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0918",
+    "fam": "independent",
+    "ops": 201,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0033",
+    "fam": "independent",
+    "ops": 201,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0112",
+    "fam": "independent",
+    "ops": 201,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0902",
+    "fam": "independent",
+    "ops": 201,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0043",
+    "fam": "independent",
+    "ops": 201,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0333",
+    "fam": "independent",
+    "ops": 201,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0514",
+    "fam": "independent",
+    "ops": 201,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0446",
+    "fam": "independent",
+    "ops": 234,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0861",
+    "fam": "mixed",
+    "ops": 147,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0194",
+    "fam": "mixed",
+    "ops": 147,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0616",
+    "fam": "shared",
+    "ops": 111,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0573",
+    "fam": "mixed",
+    "ops": 171,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0859",
+    "fam": "independent",
+    "ops": 207,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0796",
+    "fam": "independent",
+    "ops": 207,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0849",
+    "fam": "mixed",
+    "ops": 175,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0448",
+    "fam": "independent",
+    "ops": 194,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0413",
+    "fam": "mixed",
+    "ops": 142,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0793",
+    "fam": "mixed",
+    "ops": 189,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0507",
+    "fam": "independent",
+    "ops": 156,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0422",
+    "fam": "independent",
+    "ops": 156,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0119",
+    "fam": "mixed",
+    "ops": 195,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0322",
+    "fam": "independent",
+    "ops": 166,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0083",
+    "fam": "independent",
+    "ops": 166,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0004",
+    "fam": "independent",
+    "ops": 200,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0283",
+    "fam": "independent",
+    "ops": 200,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0952",
+    "fam": "independent",
+    "ops": 200,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0031",
+    "fam": "independent",
+    "ops": 233,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0331",
+    "fam": "independent",
+    "ops": 233,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0258",
+    "fam": "independent",
+    "ops": 256,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0075",
+    "fam": "independent",
+    "ops": 242,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0330",
+    "fam": "shared",
+    "ops": 117,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0791",
+    "fam": "shared",
+    "ops": 117,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0865",
+    "fam": "independent",
+    "ops": 219,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0007",
+    "fam": "shared",
+    "ops": 127,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0183",
+    "fam": "independent",
+    "ops": 265,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0312",
+    "fam": "independent",
+    "ops": 234,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0813",
+    "fam": "independent",
+    "ops": 206,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0547",
+    "fam": "multiplicative",
+    "ops": 98,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0067",
+    "fam": "independent",
+    "ops": 248,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0553",
+    "fam": "shared",
+    "ops": 123,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0807",
+    "fam": "mixed",
+    "ops": 112,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0326",
+    "fam": "shared",
+    "ops": 120,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0383",
+    "fam": "shared",
+    "ops": 121,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0592",
+    "fam": "shared",
+    "ops": 186,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0060",
+    "fam": "independent",
+    "ops": 240,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0433",
+    "fam": "multiplicative",
+    "ops": 117,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0313",
+    "fam": "independent",
+    "ops": 160,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0417",
+    "fam": "independent",
+    "ops": 160,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0102",
+    "fam": "shared",
+    "ops": 112,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0512",
+    "fam": "shared",
+    "ops": 117,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0152",
+    "fam": "multiplicative",
+    "ops": 103,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0013",
+    "fam": "independent",
+    "ops": 165,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0257",
+    "fam": "mixed",
+    "ops": 171,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0526",
+    "fam": "independent",
+    "ops": 199,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0410",
+    "fam": "independent",
+    "ops": 170,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0010",
+    "fam": "independent",
+    "ops": 170,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0808",
+    "fam": "independent",
+    "ops": 232,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0098",
+    "fam": "independent",
+    "ops": 175,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0501",
+    "fam": "shared",
+    "ops": 107,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0799",
+    "fam": "independent",
+    "ops": 218,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_1000",
+    "fam": "independent",
+    "ops": 218,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0385",
+    "fam": "shared",
+    "ops": 109,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0488",
+    "fam": "mixed",
+    "ops": 121,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0015",
+    "fam": "independent",
+    "ops": 205,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0146",
+    "fam": "independent",
+    "ops": 247,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0690",
+    "fam": "independent",
+    "ops": 247,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0416",
+    "fam": "shared",
+    "ops": 122,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0854",
+    "fam": "mixed",
+    "ops": 149,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0605",
+    "fam": "mixed",
+    "ops": 149,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0640",
+    "fam": "mixed",
+    "ops": 187,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0826",
+    "fam": "mixed",
+    "ops": 187,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0342",
+    "fam": "shared",
+    "ops": 191,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0719",
+    "fam": "independent",
+    "ops": 239,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0915",
+    "fam": "mixed",
+    "ops": 174,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0460",
+    "fam": "independent",
+    "ops": 154,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0724",
+    "fam": "independent",
+    "ops": 154,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0042",
+    "fam": "independent",
+    "ops": 154,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0155",
+    "fam": "independent",
+    "ops": 211,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0352",
+    "fam": "independent",
+    "ops": 211,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0069",
+    "fam": "independent",
+    "ops": 262,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0744",
+    "fam": "independent",
+    "ops": 262,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0483",
+    "fam": "independent",
+    "ops": 159,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0779",
+    "fam": "shared",
+    "ops": 111,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0096",
+    "fam": "independent",
+    "ops": 164,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0412",
+    "fam": "independent",
+    "ops": 164,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0389",
+    "fam": "independent",
+    "ops": 164,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0324",
+    "fam": "mixed",
+    "ops": 157,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0230",
+    "fam": "independent",
+    "ops": 198,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0285",
+    "fam": "independent",
+    "ops": 198,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0074",
+    "fam": "independent",
+    "ops": 198,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0766",
+    "fam": "independent",
+    "ops": 198,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0224",
+    "fam": "independent",
+    "ops": 169,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0580",
+    "fam": "mixed",
+    "ops": 205,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0375",
+    "fam": "mixed",
+    "ops": 190,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0982",
+    "fam": "independent",
+    "ops": 254,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0493",
+    "fam": "mixed",
+    "ops": 211,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0905",
+    "fam": "independent",
+    "ops": 217,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0593",
+    "fam": "independent",
+    "ops": 217,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0445",
+    "fam": "independent",
+    "ops": 217,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0246",
+    "fam": "shared",
+    "ops": 108,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0895",
+    "fam": "multiplicative",
+    "ops": 106,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0345",
+    "fam": "mixed",
+    "ops": 186,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0218",
+    "fam": "independent",
+    "ops": 263,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0358",
+    "fam": "shared",
+    "ops": 114,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0087",
+    "fam": "independent",
+    "ops": 232,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0691",
+    "fam": "multiplicative",
+    "ops": 119,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0778",
+    "fam": "multiplicative",
+    "ops": 109,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0452",
+    "fam": "independent",
+    "ops": 191,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0041",
+    "fam": "mixed",
+    "ops": 113,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0099",
+    "fam": "shared",
+    "ops": 118,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0168",
+    "fam": "independent",
+    "ops": 255,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0205",
+    "fam": "mixed",
+    "ops": 117,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0977",
+    "fam": "independent",
+    "ops": 153,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0344",
+    "fam": "independent",
+    "ops": 153,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0576",
+    "fam": "independent",
+    "ops": 153,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0875",
+    "fam": "independent",
+    "ops": 153,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0432",
+    "fam": "mixed",
+    "ops": 106,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0209",
+    "fam": "independent",
+    "ops": 210,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0400",
+    "fam": "independent",
+    "ops": 210,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0361",
+    "fam": "shared",
+    "ops": 125,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0729",
+    "fam": "independent",
+    "ops": 261,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0944",
+    "fam": "mixed",
+    "ops": 192,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0754",
+    "fam": "independent",
+    "ops": 158,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0933",
+    "fam": "shared",
+    "ops": 110,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0995",
+    "fam": "shared",
+    "ops": 115,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0673",
+    "fam": "mixed",
+    "ops": 152,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0466",
+    "fam": "mixed",
+    "ops": 169,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0671",
+    "fam": "mixed",
+    "ops": 169,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0912",
+    "fam": "independent",
+    "ops": 197,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0664",
+    "fam": "independent",
+    "ops": 197,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0107",
+    "fam": "independent",
+    "ops": 230,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0536",
+    "fam": "independent",
+    "ops": 230,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0020",
+    "fam": "independent",
+    "ops": 230,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0002",
+    "fam": "independent",
+    "ops": 230,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0836",
+    "fam": "independent",
+    "ops": 173,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0108",
+    "fam": "independent",
+    "ops": 173,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0581",
+    "fam": "independent",
+    "ops": 239,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0841",
+    "fam": "shared",
+    "ops": 114,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0959",
+    "fam": "independent",
+    "ops": 216,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0104",
+    "fam": "independent",
+    "ops": 216,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0001",
+    "fam": "independent",
+    "ops": 216,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0123",
+    "fam": "independent",
+    "ops": 203,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0077",
+    "fam": "multiplicative",
+    "ops": 95,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0992",
+    "fam": "independent",
+    "ops": 245,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0306",
+    "fam": "independent",
+    "ops": 245,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0530",
+    "fam": "mixed",
+    "ops": 147,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0303",
+    "fam": "independent",
+    "ops": 190,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0677",
+    "fam": "independent",
+    "ops": 213,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0591",
+    "fam": "multiplicative",
+    "ops": 111,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0619",
+    "fam": "shared",
+    "ops": 113,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0030",
+    "fam": "mixed",
+    "ops": 176,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0232",
+    "fam": "independent",
+    "ops": 152,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0215",
+    "fam": "independent",
+    "ops": 152,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0948",
+    "fam": "multiplicative",
+    "ops": 114,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0956",
+    "fam": "independent",
+    "ops": 209,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0916",
+    "fam": "independent",
+    "ops": 209,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0700",
+    "fam": "independent",
+    "ops": 157,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0703",
+    "fam": "independent",
+    "ops": 157,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0634",
+    "fam": "independent",
+    "ops": 157,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0150",
+    "fam": "independent",
+    "ops": 157,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0939",
+    "fam": "shared",
+    "ops": 207,
+    "shard": 3,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0045",
+    "fam": "mixed",
+    "ops": 151,
+    "shard": 0,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0847",
+    "fam": "independent",
+    "ops": 162,
+    "shard": 1,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0544",
+    "fam": "independent",
+    "ops": 162,
+    "shard": 2,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0520",
+    "fam": "independent",
+    "ops": 162,
+    "shard": 3,
+    "gpu": 0
+  },
+  {
+    "pid": "scored_0803",
+    "fam": "mixed",
+    "ops": 112,
+    "shard": 0,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0725",
+    "fam": "mixed",
+    "ops": 197,
+    "shard": 1,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0712",
+    "fam": "mixed",
+    "ops": 168,
+    "shard": 2,
+    "gpu": 1
+  },
+  {
+    "pid": "scored_0927",
+    "fam": "mixed",
+    "ops": 115,
+    "shard": 3,
+    "gpu": 1
+  }
+]
