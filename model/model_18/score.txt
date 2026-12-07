@@ -1,0 +1,2 @@
+Local CV/OOF: 190,555 (exact local solver18 replay)
+Kaggle Public LB: Not submitted (superseded by model_19+)

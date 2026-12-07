@@ -1,0 +1,2 @@
+puzzles_steps (local_cv): 192161 (model14: 197848)
+Runtime: 176.3s on 64-core Vast.ai (instance 35570425)

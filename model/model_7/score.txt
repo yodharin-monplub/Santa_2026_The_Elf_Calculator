@@ -1,0 +1,3 @@
+practice_puzzles_steps: 52463 (model6: 50938, lower_bound: 5288)
+puzzles_steps (local_cv): 253229 (model6: 241542)
+Note: Reducing cands[:3]->cands[:2] and budget 240->200 hurt base DAG quality more than CP-SAT recovered; model6 remains best (241542).

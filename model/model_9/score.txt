@@ -1,0 +1,3 @@
+practice_puzzles_steps: 53857 (model8: 50065, lower_bound: 5288)
+puzzles_steps (local_cv): 254898 (model8: 236448)
+Note: DIV lookahead consumed budget; model8 remains best (236448).

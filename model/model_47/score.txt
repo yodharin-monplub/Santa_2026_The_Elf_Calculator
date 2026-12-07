@@ -1,0 +1,17 @@
+Local exact replay (Other/validator.py): 1000/1000 valid, 0 errors, total = 125,103
+Max ops: 265 (<= 4096), Max JSON bytes: 3,739 (<= 131,072)
+Delta vs Model 46 (125,246, LB ref 59257034): -143 (83 puzzles improved, 0 regressed)
+Delta vs Model 37 (127,287, LB ref 59005668): -2,184
+(Deterministic metric: CV/OOF = exact local total)
+
+Per-family CV/OOF breakdown (delta vs M46, peak_live >=47 / ==48):
+- independent:    42,897 (-63, 38p, 6.6507 ops/tgt) | peak_live >=47: 149, ==48: 124
+- mixed:          34,738 (-63, 32p, 5.0587 ops/tgt) | peak_live >=47:  84, ==48:  53
+- multiplicative: 22,560 ( -7,  7p, 3.1482 ops/tgt) | peak_live >=47:   0, ==48:   0
+- shared:         20,334 ( -8,  5p, 4.0385 ops/tgt) | peak_live >=47:  26, ==48:  11
+- small:           4,574 ( -2,  1p, 3.3049 ops/tgt) | peak_live >=47:   0, ==48:   0
+
+Kaggle Public LB: 125,103 (Submission ref 59453222, SubmissionStatus.COMPLETE, exact match with local CV/OOF 125,103)
+Lead vs 125,105 public frontier: -2 ops (our wins on scored_0060, scored_0115)
+Leaderboard gap (2026-12-06T18:02Z): +1,960 vs #4 prize cutoff (123,143, KaizaburoChubachi), +2,518 vs #1 (122,585, Smart Santa)
+Lineage bank: avg=9.01, >=2: 1000/1000

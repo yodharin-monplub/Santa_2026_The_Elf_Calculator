@@ -19,78 +19,59 @@ You are my partner
 Try win a prize for me.
 
 
+## Sub-Agent & Swarm Orchestration Policy
+
+Automatically spawn parallel sub-agents (swarm execution) without waiting for `/swarm` whenever a request meets ANY of the following criteria:
+1. Creating a improved machine learning model for the competition
+
+### Delegation Structure
+When delegating, act as the **Lead Orchestrator** and divide work across specialized worker agents:
+- **Researcher Agent:** Periodically ready the forum and search the web for information that will help with creating models 
+- **Model Builder Agent:** Create new and improve model. Assess and look for any tool that would help (for example, google colab, any LLM api etc) and sent the request to Comunication Agen to be forward to me.
+- **Scoring Agent:** Verify the model and calculate the leak-free oof score and cross validation score. See if it match the public leaderboard score or not.
+- **Submit Agent:** Decide whether to submit a model that Model Builder Agent build and are verified or not.
+- **Comunication Agent:** DM me on discord when our rank improve, in the DM include 1. Our current rank 2.Our score 3. Request or question that you have.
+- **Backup Agent:** make sure that github is connected and whenever rank is improved, push the backup to github.
+
+### Single-Agent Exception
+Handle the request directly in a single turn (do NOT spawn sub-agents) for quick questions, single-file edits under 50 lines, or simple terminal commands.
+
+## Model creation
+Please put the models as
+{this folder}/model/model_{i} for i = 1,2,3,4... folder.
+In each model_{i}, I want a
+1.readme.txt which is the explanation of the model
+2.model.py which is the model source code
+3.score.txt which is the CV, oof score etc and leaderboard score
+
+## data
+Put data in {this folder}/data
+Do not carry duplicate data to save disk space.
+
+## directory format
+Let this directory be layout as follow:
+3 folders:1. model (containing model files), data (containing data file) and other (containing all other files)
+1 file outside folder which is the .env file
+
 ## Hardware
 
-Local
 - Has GPU and CUDA on local pc = False
 
-Kaggle
-- I have a team with many kaggle ids. Use all GPU on all ids, they will join team later
-- Ensure that KAGGLE_API_KEY_yodharinmonplub@actuarialtutor.org always have atleast 5 hours of gpu quota for submission.
-- If kaggle GPU and TPU data runs out, the submission can't be made. use with care
-- Submit on KAGGLE_API_KEY_yodharinmonplub@actuarialtutor.org id
+If the model can't be run on local pc,try in the following order:
+1. Kaggle free GPU via kaggle api
+2. Google colab in the google account
+3. Vast.ai
 
-Vast.ai
-- Vast.ai is avaialble
+Use these five kaggle api
+KAGGLE_API_KEY_yodharinmonplub@actuarialtutor.org=KGAT_a5e70c609354a5e74dbf45bfd651b9f2
+KAGGLE_API_KEY_warinaeinwandee@actuarialtutor.org=KGAT_cb7da0b71728a9e9594cc083036861a4
+KAGGLE_API_KEY_krittanutsomtung@actuarialtutor.org=KGAT_29b694704a884eb9c57ec463cfea276e
+KAGGLE_API_KEY_aikayui@actuarialtutor.org=KGAT_f384d0fbe15bdf8348c2fe1925cef3e6
+KAGGLE_API_KEY_anthonysean@actuarialtutor.org=KGAT_7eaaa4c80eed8207f51db8e2047a8e6e
 
-Openrouter
-- Openrouter is avaiable if you need
-
-## Compute Priority
-Use compute in the follow priority:
-1. Local compute
-2. Kaggle compute
-4. Vast.ai
-
-
-## goal 
-
-goal: keep pushing for higher score. Aim for good CV,oof and score and public leaderboard score 
-
-## directory behaviour
-Let there be 3 folders 1.model 2, data 3.others.
-create many models starting with model1 model2 model3... in the model folder.
-in each model, create a readme.txt.
-Put the source code of each model in the "modeli" folder
-For data, put in data folder and don't carry more than 1 copy of data.
-Keep the session history link to this folder, not PC.
-Every time a training job is running, set a timer that check periodically.
-everything else go in the "others" fodler
-
-## Behavior 
-
-Make the session history link to the folder, not to the pc. 
-When submit, if it's a kaggle competition, submit to KAGGLE_API_KEY_YODHAIRNMONPLUB only and just run test on the dummy data to save GPU quota.
-Permission to rent a instance without asking = True
-Permission to submit without asking = True. You can use api to submit and if you can't submit, sent the file to me.
-Display clearly state of your running, for example are you thinking, waiting for a training job, waiting for a quota to refresh, etc. 
-Keep the session history link to this folder, not PC.
-Every time a training job is running, set a timer that check periodically.
-Push backup to github everytime a new model is created.
-
-## Directory format 
-
-Lay the directory as follow 
-
-"Data" folder with the competition data and all external data splitted into subfolder. 
-
-"Model" folder and in that contain many subfolder call model1, model2 model3 .... for each model 1,2,3 in each model (model 1,2,3), I want the source code (require), readme.txt (require) and score.txt(optional) if the score is available. Add other file as you see fit. Make sure that If the prediction and pipeline is reproducible even if I loss access to the claude code session. 
-
-"Other" folder. Containing .env file python .env folder and all other file that you created. 
-
-In the root directory, not in any folder, let there be only AGENTS.md 
+Ensure that KAGGLE_API_KEY_yodharinmonplub@actuarialtutor.org always have at least 5 hours of gpu quota for submission.
 
 ## Communication method 
 
 i have connected you to discord. Communicate to me via discord DM to username:yodharin and I will reply.
-For Example, if you need me to point to a direction. I will reply the DM or type the prompt.
-DM me if you make progress. Please check DM continuously.
-Make the DM easy to understand with the first paragraph being "progess" and the second paragraphbeing "questions/requests"
-
-## Try the following for better score 
-
-if the competition rule allow,use external data and pretrain model. 
-
-Read the discussion forum in the competition website for help. 
-
-Search the internet for help.
+This is Comunication Agent job.

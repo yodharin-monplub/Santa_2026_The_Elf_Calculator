@@ -1,0 +1,2 @@
+puzzles_steps (local_cv): 192166 (model16: 192108)
+Runtime: 211.8s on 8 local CPU cores (25 restarts, smooth-neighbor factoring x+/-k)

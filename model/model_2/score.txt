@@ -1,0 +1,3 @@
+practice_puzzles_steps: 122647 (model1: 102823)
+puzzles_steps (local_cv): 600446 (model1: 473034)
+Note: max_depth=4 and budget_limit=40 caused frequent binary fallback; model1 remains best (473034).
