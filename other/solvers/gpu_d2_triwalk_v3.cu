@@ -33,33 +33,40 @@ __host__ __device__ static inline uint64_t mix64_b(uint64_t x) {
     return x ^ (x >> 33);
 }
 
-static constexpr uint64_t BLOOM_BITS = 1ULL << 32; // 512 MB!
+#ifndef BLOOM_LOG2
+#define BLOOM_LOG2 32
+#endif
+#ifndef MAX_SHIFTS_CFG
+#define MAX_SHIFTS_CFG 32
+#endif
+static constexpr uint64_t BLOOM_BITS = 1ULL << BLOOM_LOG2;
 static constexpr uint64_t BLOOM_MASK = BLOOM_BITS - 1ULL;
 static constexpr size_t BLOOM_WORDS = (size_t)(BLOOM_BITS >> 5);
+static constexpr int BLOOM_SHIFT2 = 64 - BLOOM_LOG2;
 static constexpr int MAX_HITS = 4096;
-static constexpr int MAX_SHIFTS = 32;
+static constexpr int MAX_SHIFTS = MAX_SHIFTS_CFG;
 
 __device__ static inline void bloom_set(uint32_t* __restrict__ bm, uint64_t v) {
     uint64_t h1 = mix64(v), h2 = mix64_b(v);
-    uint64_t b0 = h1 & BLOOM_MASK, b1 = (h1 >> 32) & BLOOM_MASK;
-    uint64_t b2 = h2 & BLOOM_MASK, b3 = (h2 >> 32) & BLOOM_MASK;
-    atomicOr(&bm[b0 >> 5], 1U << (b0 & 31));
-    atomicOr(&bm[b1 >> 5], 1U << (b1 & 31));
-    atomicOr(&bm[b2 >> 5], 1U << (b2 & 31));
-    atomicOr(&bm[b3 >> 5], 1U << (b3 & 31));
+    uint64_t b0 = h1 & BLOOM_MASK, b1 = (h1 >> BLOOM_SHIFT2) & BLOOM_MASK;
+    uint64_t b2 = h2 & BLOOM_MASK, b3 = (h2 >> BLOOM_SHIFT2) & BLOOM_MASK;
+    atomicOr(&bm[(size_t)(b0 >> 5)], 1U << (b0 & 31));
+    atomicOr(&bm[(size_t)(b1 >> 5)], 1U << (b1 & 31));
+    atomicOr(&bm[(size_t)(b2 >> 5)], 1U << (b2 & 31));
+    atomicOr(&bm[(size_t)(b3 >> 5)], 1U << (b3 & 31));
 }
 
 __device__ static inline bool bloom_has(const uint32_t* __restrict__ bm, uint64_t v) {
     uint64_t h1 = mix64(v);
     uint64_t b0 = h1 & BLOOM_MASK;
-    if (!(bm[b0 >> 5] & (1U << (b0 & 31)))) return false;
-    uint64_t b1 = (h1 >> 32) & BLOOM_MASK;
-    if (!(bm[b1 >> 5] & (1U << (b1 & 31)))) return false;
+    if (!(bm[(size_t)(b0 >> 5)] & (1U << (b0 & 31)))) return false;
+    uint64_t b1 = (h1 >> BLOOM_SHIFT2) & BLOOM_MASK;
+    if (!(bm[(size_t)(b1 >> 5)] & (1U << (b1 & 31)))) return false;
     uint64_t h2 = mix64_b(v);
     uint64_t b2 = h2 & BLOOM_MASK;
-    if (!(bm[b2 >> 5] & (1U << (b2 & 31)))) return false;
-    uint64_t b3 = (h2 >> 32) & BLOOM_MASK;
-    return (bm[b3 >> 5] & (1U << (b3 & 31))) != 0;
+    if (!(bm[(size_t)(b2 >> 5)] & (1U << (b2 & 31)))) return false;
+    uint64_t b3 = (h2 >> BLOOM_SHIFT2) & BLOOM_MASK;
+    return (bm[(size_t)(b3 >> 5)] & (1U << (b3 & 31))) != 0;
 }
 
 struct Hit {
@@ -371,36 +378,41 @@ static int gpuRebuildMove(Engine& E, GpuOracle& gpu, int slack) {
             if (g >= 2ULL && g <= E.L) nearK.push_back({g, idx.K[ix]});
         }
     }
-    sort(nearK.begin(), nearK.end());
-    for (size_t i = 0; i < nearK.size() && shifts.size() < 14; i++) pushShift(nearK[i].first);
+    const size_t maxNear = (MAX_SHIFTS > 32) ? 20 : 14;
+    const int maxOv = (MAX_SHIFTS > 32) ? 12 : 8;
+    const int maxQuot = (MAX_SHIFTS > 32) ? 6 : 4;
+    const int maxTd = (MAX_SHIFTS > 32) ? 6 : 4;
 
-    // Up to 8 overshoot multiples X * k
+    sort(nearK.begin(), nearK.end());
+    for (size_t i = 0; i < nearK.size() && shifts.size() < maxNear; i++) pushShift(nearK[i].first);
+
+    // Overshoot multiples X * k
     int ovCnt = 0;
     for (u64 kv : idx.K) {
         if (kv >= 2ULL && X <= E.L / kv) {
             pushShift(X * kv);
-            if (++ovCnt >= 8) break;
+            if (++ovCnt >= maxOv) break;
         }
     }
-    // Up to 4 exact quotients X / k
+    // Exact quotients X / k
     int qCnt = 0;
     for (u64 kv : idx.K) {
         if (kv >= 2ULL && kv < X && (X % kv) == 0ULL) {
             pushShift(X / kv);
-            if (++qCnt >= 4) break;
+            if (++qCnt >= maxQuot) break;
         }
     }
-    // Up to 4 target-difference shifts |X - T_other| for live other targets in K
+    // Target-difference shifts |X - T_other| for live other targets in K
     int tdCnt = 0;
     for (u64 tv : liveOtherTargets) {
         u64 g = tv > X ? tv - X : X - tv;
         if (g >= 2ULL && g <= E.L) {
             size_t before = shifts.size();
             pushShift(g);
-            if (shifts.size() > before && ++tdCnt >= 4) break;
+            if (shifts.size() > before && ++tdCnt >= maxTd) break;
         }
     }
-    // Fill remaining up to 32 with smallest X + k
+    // Fill remaining up to MAX_SHIFTS with smallest X + k
     for (u64 kv : idx.K) {
         if (shifts.size() >= (size_t)MAX_SHIFTS) break;
         if (X <= E.L - kv) pushShift(X + kv);

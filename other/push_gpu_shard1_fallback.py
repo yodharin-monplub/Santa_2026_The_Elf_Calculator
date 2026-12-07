@@ -186,11 +186,15 @@ def main():
                     "isPrivate": True,
                 }, indent=2)
             )
-            chk = subprocess.run([KBIN, "datasets", "files", f"{user}/{DS_SLUG}"], env=env, capture_output=True, text=True, timeout=120)
-            if chk.returncode == 0:
-                rd = subprocess.run([KBIN, "datasets", "version", "-p", str(ds_dir), "-m", "m49 w2 s1b", "--dir-mode", "zip"], env=env, capture_output=True, text=True, timeout=120)
-            else:
-                rd = subprocess.run([KBIN, "datasets", "create", "-p", str(ds_dir), "--dir-mode", "zip"], env=env, capture_output=True, text=True, timeout=120)
+            try:
+                chk = subprocess.run([KBIN, "datasets", "files", f"{user}/{DS_SLUG}"], env=env, capture_output=True, text=True, timeout=60)
+                if chk.returncode == 0:
+                    rd = subprocess.run([KBIN, "datasets", "version", "-p", str(ds_dir), "-m", "m49 w2 s1b", "--dir-mode", "zip"], env=env, capture_output=True, text=True, timeout=180)
+                else:
+                    rd = subprocess.run([KBIN, "datasets", "create", "-p", str(ds_dir), "--dir-mode", "zip"], env=env, capture_output=True, text=True, timeout=180)
+            except subprocess.TimeoutExpired as e:
+                print(f"  dataset timeout on {user}: {e}", flush=True)
+                continue
             print(f"  dataset rc={rd.returncode}: {(rd.stdout or rd.stderr).strip()[:160]}", flush=True)
             if rd.returncode != 0:
                 continue
