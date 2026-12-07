@@ -184,15 +184,29 @@ def main():
     ap.add_argument("--seed", type=int, default=48000)
     args = ap.parse_args()
 
-    workers = max(1, min(6, args.workers))
+    workers = max(1, min(8, args.workers))
     t0 = time.time()
 
     puz_df = pd.read_csv("data/competition/puzzles.csv").set_index("id")
-    m47_df = pd.read_csv("model/model_47/submission.csv").set_index("id")
+    base_csv = "model/model_50/submission.csv" if Path("model/model_50/submission.csv").exists() else "model/model_49/submission.csv"
+    base_df = pd.read_csv(base_csv).set_index("id")
     families = json.loads(Path("data/external/rosswade/families.json").read_text(encoding="utf-8"))
     cf_hubs = json.loads(Path("other/cf_hubs.json").read_text(encoding="utf-8"))
 
     alts_map = collections.defaultdict(list)
+    seen_alts = collections.defaultdict(set)
+    for jp in ("other/m49_hybrids.jsonl", "other/m49_local_alts.jsonl"):
+        if Path(jp).exists():
+            for ln in open(jp, "r", encoding="utf-8"):
+                if ln.strip():
+                    obj = json.loads(ln)
+                    pid = obj.get("id")
+                    pr = obj.get("program")
+                    if pid and pr:
+                        ks = json.dumps(pr, separators=(",", ":"))
+                        if ks not in seen_alts[pid]:
+                            seen_alts[pid].add(ks)
+                            alts_map[pid].append(pr)
     with open("other/lineage_bank.jsonl", "r", encoding="utf-8") as f:
         for ln in f:
             if not ln.strip():
@@ -200,15 +214,18 @@ def main():
             obj = json.loads(ln)
             pid = obj["id"]
             for lin in obj.get("lineages", []):
-                alts_map[pid].append(lin["program"])
+                pr = lin["program"]
+                ks = json.dumps(pr, separators=(",", ":"))
+                if ks not in seen_alts[pid]:
+                    seen_alts[pid].add(ks)
+                    alts_map[pid].append(pr)
 
-    items = select_puzzles(puz_df, m47_df, families, args.limit)
+    items = select_puzzles(puz_df, base_df, families, args.limit)
     fam_counts = collections.Counter(it["fam"] for it in items)
-    print(f"Local Track 2 (triwalk_v8): {len(items)} puzzles, workers={workers}, time={args.time}s/puz, fams={dict(fam_counts)}", flush=True)
+    print(f"Local Track 2 (triwalk_v8 from {base_csv}): {len(items)} puzzles, workers={workers}, time={args.time}s/puz, fams={dict(fam_counts)}", flush=True)
 
-    wins_path = Path("other/local_m48_tw8_wins.jsonl")
-    vsets_path = Path("other/local_m48_tw8_vsets.jsonl")
-    # Fresh output files for this run
+    wins_path = Path("other/m50_tw8_wins.jsonl")
+    vsets_path = Path("other/m50_tw8_vsets.jsonl")
     wins_path.write_text("", encoding="utf-8")
     vsets_path.write_text("", encoding="utf-8")
 
@@ -273,6 +290,8 @@ def main():
                     }
                     with open(wins_path, "a", encoding="utf-8") as fw:
                         fw.write(json.dumps(rec, separators=(",", ":")) + "\n")
+                    with open("other/m49_local_wins.jsonl", "a", encoding="utf-8") as lw:
+                        lw.write(json.dumps({"id": pid, "old": old_len, "len": info, "tag": "m50_tw8_local", "program": prog}, separators=(",", ":")) + "\n")
                     print(
                         f"[{time.time()-t0:6.1f}s] WIN {pid} ({fam}): {old_len}->{info} (-{gain}) | total_wins={stats['wins']} total_gain={stats['gain']}",
                         flush=True,
@@ -283,23 +302,49 @@ def main():
 
             if pid in v_sets:
                 _, vlen, vals = v_sets[pid]
-                if vlen < old_len:
-                    stats["vset_wins"] += 1
-                    vrec = {
-                        "id": pid,
-                        "family": fam,
-                        "old_len": old_len,
-                        "vset_len": vlen,
-                        "gain": old_len - vlen,
-                        "source": "triwalk_v8",
-                        "values": vals,
-                    }
-                    with open(vsets_path, "a", encoding="utf-8") as fv:
-                        fv.write(json.dumps(vrec, separators=(",", ":")) + "\n")
-                    print(
-                        f"[{time.time()-t0:6.1f}s] VSET_WIN {pid} ({fam}): {old_len}->{vlen} (-{old_len - vlen})",
-                        flush=True,
-                    )
+                if vlen < old_len and (pid not in r_progs or len(r_progs[pid][1]) >= old_len):
+                    sched_in = json.dumps({"id": pid, "starts": starts, "targets": targets, "limit": limit, "regs": regs, "cur_best": old_len, "values": vals}, separators=(",", ":")) + "\n"
+                    sched_ok = False
+                    try:
+                        sc = subprocess.run(["other/bin/sched_v2", "--threads", "4", "--time", "20", "--beam", "2048"], input=sched_in, capture_output=True, text=True, timeout=60)
+                        for sln in sc.stdout.splitlines():
+                            if not sln.strip():
+                                continue
+                            sres = json.loads(sln)
+                            if sres.get("status") == "OK":
+                                sprog = sres["program"]
+                                sok, sinfo = validate_program(starts, targets, limit, regs, sprog)
+                                if sok and sinfo < old_len:
+                                    sched_ok = True
+                                    gain = old_len - sinfo
+                                    stats["wins"] += 1
+                                    stats["gain"] += gain
+                                    wins_by_fam[fam] += 1
+                                    gain_by_fam[fam] += gain
+                                    with open(wins_path, "a", encoding="utf-8") as fw:
+                                        fw.write(json.dumps({"id": pid, "family": fam, "old_len": old_len, "len": sinfo, "gain": gain, "source": "triwalk_v8+sched_v2", "program": sprog}, separators=(",", ":")) + "\n")
+                                    with open("other/m49_local_wins.jsonl", "a", encoding="utf-8") as lw:
+                                        lw.write(json.dumps({"id": pid, "old": old_len, "len": sinfo, "tag": "m50_tw8_schedv2", "program": sprog}, separators=(",", ":")) + "\n")
+                                    print(f"[{time.time()-t0:6.1f}s] VSET+SCHED WIN {pid} ({fam}): {old_len}->{sinfo} (-{gain})", flush=True)
+                    except Exception:
+                        pass
+                    if not sched_ok:
+                        stats["vset_wins"] += 1
+                        vrec = {
+                            "id": pid,
+                            "family": fam,
+                            "old_len": old_len,
+                            "vset_len": vlen,
+                            "gain": old_len - vlen,
+                            "source": "triwalk_v8",
+                            "values": vals,
+                        }
+                        with open(vsets_path, "a", encoding="utf-8") as fv:
+                            fv.write(json.dumps(vrec, separators=(",", ":")) + "\n")
+                        print(
+                            f"[{time.time()-t0:6.1f}s] VSET_WIN {pid} ({fam}): {old_len}->{vlen} (-{old_len - vlen})",
+                            flush=True,
+                        )
 
             if stats["done"] % 12 == 0 or stats["done"] == len(items):
                 print(

@@ -88,7 +88,7 @@ def setup_remote_solver(session: str):
     ncpu = int(gpu_info[-1].strip()) if len(gpu_info) >= 2 else 8
 
     bloom_log2 = 34 if vram_mib >= 22000 else 32
-    max_shifts = 48 if vram_mib >= 22000 else 32
+    max_shifts = 96 if vram_mib >= 22000 else 32
     if vram_mib >= 38000:
         chains = 8
     elif vram_mib >= 22000:
@@ -104,13 +104,13 @@ def setup_remote_solver(session: str):
 
     colab_ssh(session, "mkdir -p /content/s26_build /content/s26_out", timeout=30)
     run_colab(["upload", "-s", session, str(SRC_DIR / "gpjw_engine_ts.hpp"), "/content/s26_build/gpjw_engine_ts.hpp"], timeout=120, check=True)
-    run_colab(["upload", "-s", session, str(SRC_DIR / "gpu_d2_triwalk_v3.cu"), "/content/s26_build/gpu_d2_triwalk_v3.cu"], timeout=120, check=True)
+    run_colab(["upload", "-s", session, str(SRC_DIR / "gpu_d2_triwalk_v4.cu"), "/content/s26_build/gpu_d2_triwalk_v4.cu"], timeout=120, check=True)
 
     compile_cmd = (
         f"nvcc -O3 -arch=sm_{cap} -std=c++20 "
         f"-DBLOOM_LOG2={bloom_log2} -DMAX_SHIFTS_CFG={max_shifts} "
         f"-Xcompiler -fopenmp -I/content/s26_build "
-        f"/content/s26_build/gpu_d2_triwalk_v3.cu -o /content/s26_build/gpu_d2_triwalk_v3"
+        f"/content/s26_build/gpu_d2_triwalk_v4.cu -o /content/s26_build/gpu_d2_triwalk_v4"
     )
     print(f"[{session}] Compiling remote CUDA binary...", flush=True)
     colab_ssh(session, compile_cmd, timeout=300)
@@ -354,7 +354,7 @@ def launch(args):
 
         seed = args.seed + cidx * 101
         rcmd = (
-            f"/content/s26_build/gpu_d2_triwalk_v3 --gpu 0 --chains {chains} "
+            f"/content/s26_build/gpu_d2_triwalk_v4 --gpu 0 --chains {chains} "
             f"--time {args.time_per_puzzle} --seed {seed} "
             f"--in {remote_in} --out {remote_wins} --vset {remote_vsets} 2>{remote_log} "
             f"&& tail -n 12 {remote_log}"
