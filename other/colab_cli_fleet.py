@@ -257,36 +257,48 @@ def parse_and_harvest(wins_path: Path, vsets_path: Path, puz_df, best_prog, tag_
 
         sched_bin = Path("other/bin/sched_v2")
         if v_blocks and sched_bin.exists():
-            # Keep only strictly shorter unscheduled V ValueSets
-            with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as tf:
-                in_vp = Path(tf.name)
-                for pid, vals in v_blocks:
-                    st, tg, lim, regs = pinfo[pid]
-                    hdr = ["P", pid, str(len(st))] + [str(x) for x in st] + [str(len(tg))] + [str(x) for x in tg] + [str(lim), str(regs), str(len(vals))]
-                    tf.write(" ".join(hdr) + "\n")
-                    tf.write(" ".join(str(v) for v in vals) + "\n")
-            out_vp = Path(str(in_vp) + ".out")
-            subprocess.run([str(sched_bin), "--in", str(in_vp), "--out", str(out_vp), "--restarts", "24", "--nodes", "300000"], capture_output=True, text=True, timeout=180)
-            if out_vp.exists():
-                slines = out_vp.read_text(encoding="utf-8", errors="replace").splitlines()
-                si = 0
-                while si < len(slines):
-                    toks = slines[si].split()
-                    si += 1
-                    if toks and toks[0] == "R" and len(toks) >= 4:
-                        pid, nlen = toks[1], int(toks[3])
-                        prog = []
-                        for _ in range(nlen):
-                            ot, a, b, d = slines[si].split()
-                            si += 1
-                            prog.append([ot, int(a), int(b), int(d)])
-                        ok, n = validate_program(*pinfo[pid], prog)
-                        if ok and n < len(best_prog[pid]):
-                            old_n = len(best_prog[pid])
-                            best_prog[pid] = prog
-                            new_wins.append({"id": pid, "old": old_n, "len": n, "tag": f"{tag_prefix}_schedv2", "program": prog})
-                out_vp.unlink(missing_ok=True)
-            in_vp.unlink(missing_ok=True)
+            # Schedule strictly shorter unscheduled V ValueSets via sched_v2 JSONL stdin
+            sched_lines = []
+            for pid, vals in v_blocks:
+                st, tg, lim, regs = pinfo[pid]
+                sched_lines.append(
+                    json.dumps(
+                        {
+                            "id": pid,
+                            "starts": st,
+                            "targets": tg,
+                            "limit": lim,
+                            "regs": regs,
+                            "cur_best": len(best_prog[pid]),
+                            "values": vals,
+                        },
+                        separators=(",", ":"),
+                    )
+                )
+            cp_s = subprocess.run(
+                [str(sched_bin), "--threads", "6", "--time", "20", "--beam", "2048"],
+                input="\n".join(sched_lines) + "\n",
+                capture_output=True,
+                text=True,
+                timeout=max(120, len(v_blocks) * 25),
+            )
+            for sln in cp_s.stdout.splitlines():
+                if not sln.strip():
+                    continue
+                try:
+                    res = json.loads(sln)
+                except Exception:
+                    continue
+                if res.get("status") != "OK":
+                    continue
+                pid = res.get("id")
+                prog = res.get("program")
+                if pid in pinfo and prog:
+                    ok, n = validate_program(*pinfo[pid], prog)
+                    if ok and n < len(best_prog[pid]):
+                        old_n = len(best_prog[pid])
+                        best_prog[pid] = prog
+                        new_wins.append({"id": pid, "old": old_n, "len": n, "tag": f"{tag_prefix}_schedv2", "program": prog})
 
     if new_wins:
         with open("other/m49_local_wins.jsonl", "a", encoding="utf-8") as wf:

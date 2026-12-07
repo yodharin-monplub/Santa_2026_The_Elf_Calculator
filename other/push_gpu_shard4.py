@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 from pathlib import Path
@@ -30,6 +31,7 @@ def build_runner_s4() -> str:
     return '''import os
 import shutil
 import subprocess
+import tarfile
 import time
 from pathlib import Path
 
@@ -39,10 +41,12 @@ BUILD.mkdir(parents=True, exist_ok=True)
 
 
 def find_file(name):
-    hits = sorted(Path("/kaggle/input").rglob(name))
-    if not hits:
-        raise FileNotFoundError(name)
-    return hits[0]
+    for root in (BUILD, Path("/kaggle/input")):
+        if root.exists():
+            hits = sorted(root.rglob(name))
+            if hits:
+                return hits[0]
+    raise FileNotFoundError(name)
 
 
 def main():
@@ -55,8 +59,13 @@ def main():
     ).strip().splitlines()
     ngpu = len(cc_out)
     cc = cc_out[0].strip().replace(".", "")
+    for tgz in sorted(Path("/kaggle/input").rglob("bundle.tar.gz")):
+        with tarfile.open(tgz, "r:gz") as tf:
+            tf.extractall(BUILD)
     for fn in ("gpjw_engine_ts.hpp", "gpu_d2_triwalk_v3.cu", "shard_g0.txt", "shard_g1.txt"):
-        shutil.copyfile(find_file(fn), BUILD / fn)
+        p = find_file(fn)
+        if p != BUILD / fn:
+            shutil.copyfile(p, BUILD / fn)
 
     exe = BUILD / "gpu_d2_triwalk_v3"
     cmd = [
@@ -185,12 +194,30 @@ def main():
             for lin in obj["lineages"]:
                 bank[obj["id"]].append(lin["program"])
 
+    def krun(args, env, timeout=50):
+        for att in range(3):
+            try:
+                cp = subprocess.run(args, env=env, capture_output=True, text=True, timeout=timeout)
+                if cp.returncode == 0:
+                    return cp
+                msg = (cp.stdout or "") + (cp.stderr or "")
+                if att < 2 and any(s in msg for s in ("ConnectTimeout", "timed out", "ReadTimeout", "502", "503")):
+                    time.sleep(5)
+                    continue
+                return cp
+            except subprocess.TimeoutExpired:
+                if att == 2:
+                    return subprocess.CompletedProcess(args, 1, "", "TimeoutExpired")
+                time.sleep(4)
+
     with tempfile.TemporaryDirectory(prefix="s26_m50_s4_") as tmp:
         tp = Path(tmp)
+        raw_dir = tp / "raw"
+        raw_dir.mkdir()
         ds_dir = tp / "ds"
         ds_dir.mkdir()
-        shutil.copyfile("other/solvers/gpjw_engine_ts.hpp", ds_dir / "gpjw_engine_ts.hpp")
-        shutil.copyfile("other/solvers/gpu_d2_triwalk_v3.cu", ds_dir / "gpu_d2_triwalk_v3.cu")
+        shutil.copyfile("other/solvers/gpjw_engine_ts.hpp", raw_dir / "gpjw_engine_ts.hpp")
+        shutil.copyfile("other/solvers/gpu_d2_triwalk_v3.cu", raw_dir / "gpu_d2_triwalk_v3.cu")
         for g, gpids in ((0, g0_pids), (1, g1_pids)):
             blocks = []
             for pid in gpids:
@@ -202,7 +229,10 @@ def main():
                 base_prog = progs[pid]
                 alts = [ap for ap in bank[pid] if ap != base_prog and len(ap) <= len(base_prog) + 4][:5]
                 blocks.append(encode_p_block(pid, starts, targets, limit, regs, base_prog, alts))
-            (ds_dir / f"shard_g{g}.txt").write_text("".join(blocks), encoding="utf-8")
+            (raw_dir / f"shard_g{g}.txt").write_text("".join(blocks), encoding="utf-8")
+        with tarfile.open(ds_dir / "bundle.tar.gz", "w:gz") as tf:
+            for fp in sorted(raw_dir.iterdir()):
+                tf.add(fp, arcname=fp.name)
 
         for env_key, user in CANDIDATE_ACCOUNTS:
             env = os.environ.copy()
@@ -216,16 +246,16 @@ def main():
                     "isPrivate": True,
                 }, indent=2)
             )
-            chk = subprocess.run([KBIN, "datasets", "files", f"{user}/{DS_SLUG}"], env=env, capture_output=True, text=True, timeout=120)
+            chk = krun([KBIN, "datasets", "files", f"{user}/{DS_SLUG}"], env, timeout=45)
             if chk.returncode == 0:
-                rd = subprocess.run([KBIN, "datasets", "version", "-p", str(ds_dir), "-m", "m50 s4", "--dir-mode", "zip"], env=env, capture_output=True, text=True, timeout=120)
+                rd = krun([KBIN, "datasets", "version", "-p", str(ds_dir), "-m", "m50 s4", "--dir-mode", "zip"], env, timeout=90)
             else:
-                rd = subprocess.run([KBIN, "datasets", "create", "-p", str(ds_dir), "--dir-mode", "zip"], env=env, capture_output=True, text=True, timeout=120)
+                rd = krun([KBIN, "datasets", "create", "-p", str(ds_dir), "--dir-mode", "zip"], env, timeout=90)
             print(f"  dataset rc={rd.returncode}: {(rd.stdout or rd.stderr).strip()[:160]}", flush=True)
             if rd.returncode != 0:
                 continue
 
-            time.sleep(20)
+            time.sleep(15)
             kdir = tp / f"k_{user}"
             kdir.mkdir()
             code_fn = "run_m50_s4.py"
@@ -246,12 +276,12 @@ def main():
                     "kernel_sources": [],
                 }, indent=2)
             )
-            rp = subprocess.run([KBIN, "kernels", "push", "-p", str(kdir)], env=env, capture_output=True, text=True, timeout=120)
+            rp = krun([KBIN, "kernels", "push", "-p", str(kdir)], env, timeout=60)
             out_txt = (rp.stdout or "") + " " + (rp.stderr or "")
             print(f"  push {user}/{KERNEL_SLUG}: rc={rp.returncode} {out_txt.strip()[:220]}", flush=True)
             if rp.returncode == 0 and "Kernel push error" not in out_txt:
-                time.sleep(25)
-                rs = subprocess.run([KBIN, "kernels", "status", f"{user}/{KERNEL_SLUG}"], env=env, capture_output=True, text=True, timeout=60)
+                time.sleep(20)
+                rs = krun([KBIN, "kernels", "status", f"{user}/{KERNEL_SLUG}"], env, timeout=45)
                 print(f"  status: {(rs.stdout or rs.stderr).strip()}", flush=True)
                 Path("other/solvers/shard4_account.json").write_text(json.dumps({"env_key": env_key, "user": user, "kernel": f"{user}/{KERNEL_SLUG}"}))
                 return

@@ -643,23 +643,53 @@ def main():
     ap.add_argument("--beam", type=int, default=1024)
     ap.add_argument("--limit-puzzles", type=int, default=0)
     ap.add_argument("--min-len", type=int, default=1)
-    ap.add_argument("--wins-out", default="other/local_m48_recomb_wins.jsonl")
-    ap.add_argument("--vsets-out", default="other/local_m48_recomb_vsets.jsonl")
+    ap.add_argument("--wins-out", default="other/m50_recomb_wins.jsonl")
+    ap.add_argument("--vsets-out", default="other/m50_recomb_vsets.jsonl")
     args = ap.parse_args()
 
-    workers = max(1, min(6, args.workers))
+    workers = max(1, min(8, args.workers))
     t0 = time.time()
 
     puz_df = pd.read_csv("data/competition/puzzles.csv").set_index("id")
-    m47_df = pd.read_csv("model/model_47/submission.csv").set_index("id")
+    base_csv = "model/model_50/submission.csv" if Path("model/model_50/submission.csv").exists() else "model/model_49/submission.csv"
+    base_df = pd.read_csv(base_csv).set_index("id")
 
     bank = collections.defaultdict(list)
+    seen_str = collections.defaultdict(set)
+    base_progs = {}
+    for pid in puz_df.index:
+        bp = json.loads(base_df.loc[pid, "program"])
+        base_progs[pid] = bp
+        seen_str[pid].add(json.dumps(bp, separators=(",", ":")))
+
+    def add_cand(pid, pr):
+        if pid not in base_progs or not pr or len(pr) > len(base_progs[pid]) + 4 or len(bank[pid]) >= 14:
+            return
+        ks = json.dumps(pr, separators=(",", ":"))
+        if ks not in seen_str[pid]:
+            seen_str[pid].add(ks)
+            bank[pid].append(pr)
+
+    for jp in ("other/m49_hybrids.jsonl", "other/m49_local_alts.jsonl"):
+        if Path(jp).exists():
+            for ln in open(jp, "r", encoding="utf-8"):
+                if ln.strip():
+                    obj = json.loads(ln)
+                    add_cand(obj.get("id"), obj.get("program"))
+
+    pub_p33 = Path("data/external/kernels_p33/goodpjw_125050_submission.csv")
+    if pub_p33.exists():
+        pdf = pd.read_csv(pub_p33).set_index("id")
+        for pid in puz_df.index:
+            if pid in pdf.index:
+                add_cand(pid, json.loads(pdf.loc[pid, "program"]))
+
     with open("other/lineage_bank.jsonl", "r", encoding="utf-8") as f:
         for ln in f:
             if ln.strip():
                 obj = json.loads(ln)
                 for lin in obj["lineages"]:
-                    bank[obj["id"]].append(lin["program"])
+                    add_cand(obj["id"], lin["program"])
 
     tasks = []
     old_lens = {}
@@ -671,12 +701,14 @@ def main():
             "limit": int(row["value_limit"]),
             "regs": int(row["registers"]),
         }
-        p47 = json.loads(m47_df.loc[pid, "program"])
-        old_lens[pid] = len(p47)
-        if len(p47) < args.min_len:
+        bp = base_progs[pid]
+        old_lens[pid] = len(bp)
+        if len(bp) < args.min_len or not bank[pid]:
             continue
-        progs = [p47] + bank[pid]
-        tasks.append((pid, p_dict, progs, len(p47), args.time, args.max_nodes, args.sched_time, args.beam))
+        progs = [bp] + bank[pid]
+        tasks.append((pid, p_dict, progs, len(bp), args.time, args.max_nodes, args.sched_time, args.beam))
+
+    tasks.sort(key=lambda t: -t[3])
 
     if args.limit_puzzles > 0:
         tasks = tasks[: args.limit_puzzles]
@@ -722,6 +754,8 @@ def main():
                 }
                 with open(wins_path, "a", encoding="utf-8") as fw:
                     fw.write(json.dumps(rec, separators=(",", ":")) + "\n")
+                with open("other/m49_local_wins.jsonl", "a", encoding="utf-8") as lw:
+                    lw.write(json.dumps({"id": pid, "old": old_len, "len": len(prog), "tag": f"m50_recomb_milp_{info.get('stage', '?')}", "program": prog}, separators=(",", ":")) + "\n")
                 print(
                     f"[{time.time()-t0:7.1f}s] WIN {pid}: {old_len}->{len(prog)} (-{gain}) {info}",
                     flush=True,
