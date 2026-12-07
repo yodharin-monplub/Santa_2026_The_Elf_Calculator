@@ -1,0 +1,18 @@
+Local exact replay (other/validator.py): 1000/1000 valid, 0 errors, total = 125,035
+Max ops: 265 (<= 4096), Max JSON bytes: 3,739 (<= 131,072)
+Delta vs Model 49 (125,046, LB ref 59491751): -11 (8 puzzles improved, 0 regressed)
+Delta vs Model 37 (127,287, LB ref 59005668): -2,252
+(Deterministic metric: CV/OOF = exact local total)
+
+Per-family CV/OOF breakdown (delta vs M49, peak_live >=47 / ==48):
+- independent:    42,874 ( -4, 3p, 6.6471 ops/tgt) | peak_live >=47: 157, ==48: 129
+- mixed:          34,700 ( -5, 3p, 5.0532 ops/tgt) | peak_live >=47:  92, ==48:  62
+- multiplicative: 22,557 ( +0, 0p, 3.1478 ops/tgt) | peak_live >=47:   0, ==48:   0
+- shared:         20,331 ( -2, 2p, 4.0379 ops/tgt) | peak_live >=47:  25, ==48:  12
+- small:           4,573 ( +0, 0p, 3.3042 ops/tgt) | peak_live >=47:   0, ==48:   0
+
+Kaggle Public LB: 125,035 (Submission ref 59504288, SubmissionStatus.COMPLETE, exact match with local CV/OOF 125,035)
+Kaggle Rank (2026-12-07T18:00Z): #242 / 4,894 (+64 places vs Model 49's #306 at time of eval), Medal tier: Silver (Silver cutoff #244 = 125,036, -1 op inside Silver; Gold cutoff #19 = 123,915; Bronze cutoff #489 = 125,051)
+Leaderboard gap: +1,960 vs #4 prize cutoff (123,075, Elias & Luis & Steven), +2,492 vs #1 (122,543, Smart Santa)
+Lead vs 125,050 public frontier (#364+): -15 ops strictly ahead across 14 exclusive puzzles (0 puzzles behind public frontier)
+Lineage bank: +1,176 verified <=best+1 alts appended to other/m49_local_alts.jsonl from 9 completed Kaggle CPU shards (48 cloud vCPUs)
