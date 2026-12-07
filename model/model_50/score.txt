@@ -12,7 +12,6 @@ Per-family CV/OOF breakdown (delta vs M49, peak_live >=47 / ==48):
 - small:           4,573 ( +0, 0p, 3.3042 ops/tgt) | peak_live >=47:   0, ==48:   0
 
 Kaggle Public LB: 125,035 (Submission ref 59504288, SubmissionStatus.COMPLETE, exact match with local CV/OOF 125,035)
-Kaggle Rank (2026-12-07T18:00Z): #242 / 4,894 (+64 places vs Model 49's #306 at time of eval), Medal tier: Silver (Silver cutoff #244 = 125,036, -1 op inside Silver; Gold cutoff #19 = 123,915; Bronze cutoff #489 = 125,051)
+Kaggle Rank (2026-12-07T18:00Z): #242 / 4,894 (122 spots ahead of 125,050 public cluster at #364), Medal tier: Silver (Silver cutoff #244 = 125,036, -1 op inside Silver; Gold cutoff #19 = 123,915; Bronze cutoff #489 = 125,051)
 Leaderboard gap: +1,960 vs #4 prize cutoff (123,075, Elias & Luis & Steven), +2,492 vs #1 (122,543, Smart Santa)
-Lead vs 125,050 public frontier (#364+): -15 ops strictly ahead across 14 exclusive puzzles (0 puzzles behind public frontier)
-Lineage bank: +1,176 verified <=best+1 alts appended to other/m49_local_alts.jsonl from 9 completed Kaggle CPU shards (48 cloud vCPUs)
+Lead vs 125,050 public frontier (goodpjw / kernels_p33): -15 ops across 14 exclusive puzzles
