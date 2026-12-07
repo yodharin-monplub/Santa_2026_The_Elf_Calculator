@@ -1,0 +1,18 @@
+Local exact replay (other/validator.py): 1000/1000 valid, 0 errors, total = 125,058
+Max ops: 265 (<= 4096), Max JSON bytes: 3,739 (<= 131,072)
+Delta vs Model 47 (125,103, LB ref 59453222): -45 (35 puzzles improved, 0 regressed)
+Delta vs Model 37 (127,287, LB ref 59005668): -2,229
+(Deterministic metric: CV/OOF = exact local total)
+
+Per-family CV/OOF breakdown (delta vs M47, peak_live >=47 / ==48):
+- independent:    42,884 (-13, 13p, 6.6487 ops/tgt) | peak_live >=47: 155, ==48: 127
+- mixed:          34,711 (-27, 17p, 5.0548 ops/tgt) | peak_live >=47:  90, ==48:  59
+- multiplicative: 22,557 ( -3,  3p, 3.1478 ops/tgt) | peak_live >=47:   0, ==48:   0
+- shared:         20,333 ( -1,  1p, 4.0383 ops/tgt) | peak_live >=47:  26, ==48:  12
+- small:           4,573 ( -1,  1p, 3.3042 ops/tgt) | peak_live >=47:   0, ==48:   0
+
+Kaggle Public LB: 125,058 (Submission ref 59480234, SubmissionStatus.COMPLETE, exact match with local CV/OOF 125,058)
+Kaggle Rank (2026-12-07T07:07Z): #251 / 4,807 (+100 places vs previous #351), Medal tier: Bronze (Silver cutoff #240 = 125,057, -1 op to Silver; Gold cutoff #19 = 123,924; Bronze cutoff #480 = 125,069)
+Leaderboard gap: +1,917 vs #4 prize cutoff (123,141, Mateo Llallire Meza), +2,473 vs #1 (122,585, Smart Santa)
+Lead vs 125,068 public frontier (kernels_p31): -10 ops across 9 puzzles (scored_0115 from M47 + 8 gpu_d2_wave1 wins)
+Lineage bank: avg=10.17, >=2: 1000/1000 (max 20 diverse lineages within <= bl + 8)
